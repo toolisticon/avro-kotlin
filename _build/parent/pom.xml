@@ -83,21 +83,8 @@
         <plugin>
           <groupId>org.jetbrains.dokka</groupId>
           <artifactId>dokka-maven-plugin</artifactId>
-          <version>2.3.0</version>
-          <executions>
-            <execution>
-              <phase>package</phase>
-              <id>attach-javadocs</id>
-              <goals>
-                <goal>javadocJar</goal>
-              </goals>
-            </execution>
-          </executions>
           <configuration>
             <skip>${dokka.skip}</skip>
-            <jdkVersion>${jdk.version}</jdkVersion>
-            <reportUndocumented>false</reportUndocumented>
-            <skipEmptyPackages>true</skipEmptyPackages>
           </configuration>
         </plugin>
       </plugins>
