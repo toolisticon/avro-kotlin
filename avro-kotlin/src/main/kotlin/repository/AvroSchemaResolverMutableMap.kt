@@ -15,7 +15,8 @@ value class AvroSchemaResolverMutableMap private constructor(
   private val store: MutableMap<AvroFingerprint, AvroSchema> = ConcurrentHashMap()
 ) : SchemaResolverMap, Map<AvroFingerprint, AvroSchema> by store {
   companion object {
-    val EMPTY = AvroSchemaResolverMutableMap()
+    val EMPTY: AvroSchemaResolverMutableMap
+      get() = AvroSchemaResolverMutableMap()
   }
 
   constructor(schema: Schema) : this(AvroSchema(schema))

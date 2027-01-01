@@ -5,7 +5,7 @@
   <parent>
     <groupId>io.toolisticon.kotlin.avro._</groupId>
     <artifactId>avro-kotlin-parent</artifactId>
-    <version>1.12.7.0</version>
+    <version>1.12.8.0</version>
     <relativePath>../_build/parent/pom.xml</relativePath>
   </parent>
 
@@ -17,7 +17,7 @@
   <properties>
     <moneta.version>1.4.5</moneta.version>
     <okio.version>3.9.0</okio.version>
-    <icu4j.version>78.1</icu4j.version>
+    <icu4j.version>79.1</icu4j.version>
   </properties>
 
   <dependencies>
@@ -93,7 +93,6 @@
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>jul-to-slf4j</artifactId>
-      <version>2.0.17</version>
       <scope>compile</scope>
     </dependency>
 

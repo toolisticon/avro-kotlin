@@ -6,12 +6,41 @@ import io.toolisticon.kotlin.avro.serialization._test.BarString
 import io.toolisticon.kotlin.avro.serialization._test.DummyEnum
 import io.toolisticon.kotlin.avro.serialization._test.Foo
 import io.toolisticon.kotlin.avro.serialization._test.barStringSchema
+import org.apache.avro.util.ClassSecurityValidator
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.AfterAll
+import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 
 internal class AvroKotlinSerializationTest {
 
   private val avro = AvroKotlinSerialization()
+
+  companion object {
+    private lateinit var previousClassSecurityValidator: ClassSecurityValidator.ClassSecurityPredicate
+
+    @JvmStatic
+    @BeforeAll
+    fun trustTestClasses() {
+      previousClassSecurityValidator = ClassSecurityValidator.getGlobal()
+      ClassSecurityValidator.setGlobal(
+        ClassSecurityValidator.composite(
+          ClassSecurityValidator.DEFAULT_TRUSTED_CLASSES,
+          ClassSecurityValidator.builder()
+            .add(Foo::class.java)
+            .add(DummyEnum::class.java)
+            .add(BarString::class.java)
+            .build()
+        )
+      )
+    }
+
+    @JvmStatic
+    @AfterAll
+    fun restoreClassSecurityValidator() {
+      ClassSecurityValidator.setGlobal(previousClassSecurityValidator)
+    }
+  }
 
   @Test
   fun `read schema from Foo`() {
@@ -86,4 +115,3 @@ internal class AvroKotlinSerializationTest {
     println(decoded)
   }
 }
-
